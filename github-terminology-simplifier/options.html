@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub やさしい用語解説 - 設定</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="header-inner">
+        <div class="header-logo">
+          <span class="logo-icon">📖</span>
+          <div>
+            <h1>GitHub やさしい用語解説</h1>
+            <p>カスタマイズ設定</p>
+          </div>
+        </div>
+        <div class="header-version">v1.0.0</div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- 通知エリア -->
+      <div id="notification" class="notification hidden" role="alert"></div>
+
+      <!-- セクション: 全般設定 -->
+      <section class="settings-section">
+        <h2 class="section-title">⚙️ 全般設定</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">GitHubページでハイライト表示</span>
+              <span class="setting-desc">GitHubのページ上で用語を自動でハイライトします</span>
+            </div>
+            <label class="toggle-label">
+              <input type="checkbox" id="settingEnabled" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- セクション: カスタム用語追加 -->
+      <section class="settings-section">
+        <h2 class="section-title">➕ カスタム用語を追加</h2>
+        <div class="settings-card">
+          <form id="addTermForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="newTerm">用語（英語）<span class="required">*</span></label>
+                <input type="text" id="newTerm" placeholder="例: Workflow" maxlength="50" required />
+              </div>
+              <div class="form-group">
+                <label for="newEmoji">絵文字</label>
+                <input type="text" id="newEmoji" placeholder="例: ⚡" maxlength="4" />
+              </div>
+              <div class="form-group">
+                <label for="newSimple">かんたんな言い換え<span class="required">*</span></label>
+                <input type="text" id="newSimple" placeholder="例: 自動化の手順" maxlength="30" required />
+              </div>
+              <div class="form-group">
+                <label for="newColor">カラー</label>
+                <input type="color" id="newColor" value="#4CAF50" />
+              </div>
+              <div class="form-group full-width">
+                <label for="newDesc">説明<span class="required">*</span></label>
+                <textarea id="newDesc" placeholder="非エンジニアにも分かりやすく説明してください" rows="3" maxlength="200" required></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="newExample">使用例</label>
+                <input type="text" id="newExample" placeholder="例:「ワークフローを設定してリリースを自動化した」" maxlength="100" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">用語を追加する</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- セクション: カスタム用語一覧 -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2 class="section-title">📋 カスタム用語一覧</h2>
+          <button id="clearCustomTerms" class="btn-danger-sm">すべて削除</button>
+        </div>
+        <div id="customTermsList" class="custom-terms-list">
+          <p class="empty-state">カスタム用語はまだありません</p>
+        </div>
+      </section>
+
+      <!-- セクション: デフォルト用語一覧 -->
+      <section class="settings-section">
+        <h2 class="section-title">📚 デフォルト用語一覧（15語）</h2>
+        <div id="defaultTermsList" class="default-terms-list"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>MIT License &copy; 2024 GitHub やさしい用語解説</p>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

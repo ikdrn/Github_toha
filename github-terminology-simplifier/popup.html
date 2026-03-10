@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub やさしい用語解説</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ヘッダー -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">📖</span>
+        <div>
+          <h1 class="title">GitHub 用語解説</h1>
+          <p class="subtitle">非エンジニア向けガイド</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label class="toggle-label" title="ハイライト ON/OFF">
+          <input type="checkbox" id="toggleEnabled" checked />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+    </header>
+
+    <!-- タブナビゲーション -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="search" role="tab" aria-selected="true">🔍 検索</button>
+      <button class="tab" data-tab="list" role="tab" aria-selected="false">📋 一覧</button>
+      <button class="tab" data-tab="quiz" role="tab" aria-selected="false">🎯 クイズ</button>
+    </nav>
+
+    <!-- 検索タブ -->
+    <section id="tab-search" class="tab-content active" role="tabpanel">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="用語を入力（例: commit, push）"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="clearSearch" class="clear-btn" aria-label="クリア" hidden>✕</button>
+      </div>
+
+      <div id="searchResults" class="results-area">
+        <div class="placeholder">
+          <span class="placeholder-icon">💡</span>
+          <p>GitHubの用語を入力してください</p>
+          <p class="placeholder-hint">commit, push, branch など</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 一覧タブ -->
+    <section id="tab-list" class="tab-content" role="tabpanel">
+      <div class="filter-row">
+        <select id="categoryFilter" class="category-select">
+          <option value="">すべてのカテゴリ</option>
+          <option value="基本操作">基本操作</option>
+          <option value="構造">構造</option>
+          <option value="コラボレーション">コラボレーション</option>
+          <option value="確認">確認</option>
+          <option value="バージョン管理">バージョン管理</option>
+          <option value="ドキュメント">ドキュメント</option>
+          <option value="上級操作">上級操作</option>
+        </select>
+      </div>
+      <div id="termsList" class="terms-list"></div>
+    </section>
+
+    <!-- クイズタブ -->
+    <section id="tab-quiz" class="tab-content" role="tabpanel">
+      <div id="quizArea" class="quiz-area">
+        <div class="quiz-start">
+          <div class="quiz-icon">🎯</div>
+          <h2>用語クイズ</h2>
+          <p>GitHub用語をどれだけ知っているか試してみよう！</p>
+          <button id="startQuiz" class="btn-primary">クイズを始める</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+      <button id="openOptions" class="footer-btn">⚙️ カスタマイズ</button>
+      <span class="footer-sep">|</span>
+      <span id="termCount" class="footer-info">15 用語</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
